@@ -1,0 +1,18 @@
+.build/
+.spm/
+DerivedData/
+*.xcodeproj
+Support/*.plist
+xcuserdata/
+.DS_Store
+
+# Local-only config and secrets
+.claude/settings.local.json
+.env
+.env.*
+supabase/.temp/
+supabase/.branches/
+*.p8
+*.p12
+*.cer
+*.mobileprovision
