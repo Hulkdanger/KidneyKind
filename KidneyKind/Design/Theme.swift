@@ -1,23 +1,23 @@
 import SwiftUI
 
-/// Design tokens. Direction: "refined clinical journal" — blush paper, warm rose ink,
+/// Design tokens. Direction: "refined clinical journal" — light kidney-red paper, warm rose ink,
 /// one accent per nutrient. New York serif for display, SF Rounded digits for live numbers.
 enum Theme {
     // Surfaces
-    static let paper = Color(hex: 0xFBF1F0)
-    static let paperDeep = Color(hex: 0xF4E2E0)
-    static let card = Color.white
-    static let hairline = Color(hex: 0xEDD9D6)
+    static let paper = Color(hex: 0xF5D9D5)
+    static let paperDeep = Color(hex: 0xEDC5C0)
+    static let card = Color(hex: 0xFFF9F8)
+    static let hairline = Color(hex: 0xE4BBB6)
 
     // Ink
-    static let ink = Color(hex: 0x3A2224)
-    static let inkSoft = Color(hex: 0x6E5557)
-    static let inkMuted = Color(hex: 0xA69092)
+    static let ink = Color(hex: 0x3B1E20)
+    static let inkSoft = Color(hex: 0x6B4A4C)
+    static let inkMuted = Color(hex: 0x977779)
 
     // Brand
-    static let brand = Color(hex: 0xD65151)
-    static let brandDeep = Color(hex: 0xA93A3C)
-    static let brandSoft = Color(hex: 0xFADCDA)
+    static let brand = Color(hex: 0xC9474B)
+    static let brandDeep = Color(hex: 0x9B3336)
+    static let brandSoft = Color(hex: 0xF3C5C1)
 
     // Semantic
     static let success = Color(hex: 0x2F8F5B)

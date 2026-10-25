@@ -81,10 +81,6 @@ struct LogComposer: View {
                            startPoint: .top, endPoint: .bottom)
         }
         .sensoryFeedback(.impact(weight: .light), trigger: sendCount)
-        // Leaving the tab (e.g. via the "Today so far" strip) must not leave the keyboard behind.
-        .onChange(of: state.selectedTab) { _, tab in
-            if tab != .log { focused = false }
-        }
     }
 
     private func send() {

@@ -16,10 +16,14 @@ struct ProfileView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.spacing) {
-                Text("Profile")
-                    .font(Theme.display(30))
-                    .foregroundStyle(Theme.ink)
-                    .padding(.top, 8)
+                HStack(alignment: .center) {
+                    Text("Profile")
+                        .font(Theme.display(30))
+                        .foregroundStyle(Theme.ink)
+                    Spacer()
+                    Kidney(kind: .pink, height: 60, tilt: -8)
+                }
+                .padding(.top, 8)
 
                 identityCard
 

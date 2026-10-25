@@ -407,7 +407,7 @@ enum AIError: LocalizedError, Equatable {
 // MARK: - Navigation
 
 enum AppTab: Hashable, Sendable {
-    case dashboard, log, recipes, profile
+    case dashboard, insurance, recipes, profile
 }
 
 // MARK: - Small helpers

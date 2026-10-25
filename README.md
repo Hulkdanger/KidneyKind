@@ -54,6 +54,9 @@ xcodebuild build -project KidneyKind.xcodeproj -scheme KidneyKind -configuration
   -skipMacroValidation -skipPackageSignatureValidation
 ```
 
+On a plugged-in, unlocked iPhone: `./run.sh` (generates the project, signs with team `65347K55DT` —
+override with `KK_TEAM=…` — installs, launches and streams the console; Ctrl-C stops the app).
+
 The first build fetches supabase-swift and takes a few minutes; later builds are quick.
 Simulator builds are ad-hoc signed ("Sign to Run Locally", set in `project.yml`). Do not pass
 `CODE_SIGNING_ALLOWED=NO`: an unsigned app cannot use the simulator Keychain, so the Supabase

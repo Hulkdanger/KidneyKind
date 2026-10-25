@@ -1,8 +1,9 @@
 import SwiftUI
 
-/// The notepad. Type anything, one entry per send; the numbers appear on the card a moment later.
+/// The notepad, presented from Today. Type anything, one entry per send; the numbers appear on the card a moment later.
 struct LogView: View {
     @Environment(AppState.self) private var state
+    @Environment(\.dismiss) private var dismiss
     @State private var selected: LogEntry?
     private let calendar = Calendar.autoupdatingCurrent
 
@@ -16,7 +17,7 @@ struct LogView: View {
                         LogPlaceholderCard().logRow()
                     }
                 } else if state.entries.isEmpty {
-                    EmptyState(systemImage: "square.and.pencil",
+                    EmptyState(kidney: .pink,
                                title: "Your notepad is empty",
                                message: "Type what you ate or drank — KidneyKind counts the fluid, sodium, potassium, phosphorus and caffeine for you.")
                         .padding(.top, 24)
@@ -59,11 +60,20 @@ struct LogView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 16) {
-            VStack(alignment: .leading, spacing: 3) {
-                Text("Log").font(Theme.screenTitle).foregroundStyle(Theme.ink)
-                Text(Date.now.formatted(.dateTime.weekday(.wide).month(.wide).day()))
-                    .font(.subheadline)
-                    .foregroundStyle(Theme.inkSoft)
+            HStack(alignment: .top, spacing: 12) {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Log").font(Theme.screenTitle).foregroundStyle(Theme.ink)
+                    Text(Date.now.formatted(.dateTime.weekday(.wide).month(.wide).day()))
+                        .font(.subheadline)
+                        .foregroundStyle(Theme.inkSoft)
+                }
+                Spacer(minLength: 8)
+                Button("Done") { dismiss() }
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(Theme.brand)
+                    .fixedSize()
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("log.close")
             }
             LogTodayStrip()
         }
@@ -102,14 +112,15 @@ extension View {
 
 // MARK: - Today strip
 
-/// Five mini-bars of today's totals against the daily targets. Tapping opens the Today tab.
+/// Five mini-bars of today's totals against the daily targets. Tapping closes the Log, back to Today.
 struct LogTodayStrip: View {
     @Environment(AppState.self) private var state
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         let totals = state.todayTotals
         Button {
-            state.selectedTab = .dashboard
+            dismiss()
         } label: {
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
@@ -133,7 +144,7 @@ struct LogTodayStrip: View {
         }
         .buttonStyle(PressableButtonStyle())
         .animation(Theme.gaugeSpring, value: totals)
-        .accessibilityHint("Opens the Today tab")
+        .accessibilityHint("Closes the Log and shows Today")
     }
 
     private func miniBar(_ nutrient: Nutrient, totals: DayTotals) -> some View {

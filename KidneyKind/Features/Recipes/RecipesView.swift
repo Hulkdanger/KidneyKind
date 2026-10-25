@@ -210,7 +210,7 @@ struct RecipesView: View {
                 .listRowBackground(Color.clear)
                 .listRowSeparator(.hidden)
             if state.savedRecipes.isEmpty {
-                EmptyState(systemImage: "heart", title: "No saved recipes yet",
+                EmptyState(kidney: .red, title: "No saved recipes yet",
                            message: "Tap the heart on any recipe to keep it here.")
                     .listRowBackground(Color.clear)
                     .listRowSeparator(.hidden)

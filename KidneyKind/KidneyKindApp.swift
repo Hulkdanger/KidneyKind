@@ -4,6 +4,8 @@ import SwiftUI
 struct KidneyKindApp: App {
     @State private var state = AppState()
 
+    init() { assert(BenefitsRules.selfCheck(), "Benefits rules self-check failed") }
+
     var body: some Scene {
         WindowGroup {
             RootView()
@@ -33,7 +35,7 @@ struct RootView: View {
     }
 }
 
-/// Tab order is fixed: Today · Log · Recipes · Profile.
+/// Tab order is fixed: Today · Insurance · Recipes · Profile. The Log opens from Today's header.
 struct MainTabView: View {
     @Environment(AppState.self) private var state
 
@@ -43,9 +45,9 @@ struct MainTabView: View {
             DashboardView()
                 .tabItem { Label("Today", systemImage: "chart.pie.fill") }
                 .tag(AppTab.dashboard)
-            LogView()
-                .tabItem { Label("Log", systemImage: "square.and.pencil") }
-                .tag(AppTab.log)
+            BenefitsView()
+                .tabItem { Label("Insurance", systemImage: "cross.case.fill") }
+                .tag(AppTab.insurance)
             RecipesView()
                 .tabItem { Label("Recipes", systemImage: "fork.knife") }
                 .tag(AppTab.recipes)

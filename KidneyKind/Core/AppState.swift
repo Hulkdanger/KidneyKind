@@ -33,6 +33,22 @@ final class AppState {
         }
     }
 
+    /// Benefits questionnaire answers, per account on this device. nil = not completed yet.
+    // ponytail: UserDefaults keyed by user id; move to a profiles column if it must follow the account across devices.
+    var benefitsAnswers: BenefitsAnswers? {
+        get {
+            access(keyPath: \.benefitsAnswers)
+            guard let userId, let data = UserDefaults.standard.data(forKey: "benefits.\(userId)") else { return nil }
+            return try? JSONDecoder().decode(BenefitsAnswers.self, from: data)
+        }
+        set {
+            guard let userId else { return }
+            withMutation(keyPath: \.benefitsAnswers) {
+                UserDefaults.standard.set(try? JSONEncoder().encode(newValue), forKey: "benefits.\(userId)")
+            }
+        }
+    }
+
     @ObservationIgnored private var authTask: Task<Void, Never>?
     @ObservationIgnored private var bootstrapped = false
     @ObservationIgnored private let calendar = Calendar.autoupdatingCurrent

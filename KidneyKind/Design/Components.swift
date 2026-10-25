@@ -136,16 +136,32 @@ struct SectionHeader: View {
     }
 }
 
+/// One of the kidney mascots. Decorative only.
+struct Kidney: View {
+    enum Kind: String { case pink = "KidneyPink", red = "KidneyRed" }
+    var kind: Kind
+    var height: CGFloat
+    var tilt: Double = 0
+
+    var body: some View {
+        Image(kind.rawValue)
+            .resizable()
+            .scaledToFit()
+            .frame(height: height)
+            .rotationEffect(.degrees(tilt))
+            .accessibilityHidden(true)
+    }
+}
+
 struct EmptyState: View {
-    var systemImage: String
+    var kidney: Kidney.Kind = .pink
     var title: String
     var message: String
 
     var body: some View {
         VStack(spacing: 10) {
-            Image(systemName: systemImage)
-                .font(.system(size: 34, weight: .light))
-                .foregroundStyle(Theme.brand)
+            Kidney(kind: kidney, height: 96, tilt: kidney == .pink ? -6 : 6)
+                .padding(.bottom, 4)
             Text(title).font(Theme.display(20)).foregroundStyle(Theme.ink)
             Text(message)
                 .font(.subheadline)

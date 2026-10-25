@@ -20,15 +20,15 @@ final class SmokeTests: XCTestCase {
         signOutIfSignedIn(app)
         signIn(app)
 
-        let logTab = app.tabBars.buttons["Log"]
-        XCTAssertTrue(logTab.waitForExistence(timeout: 20), "Expected the tab bar to appear after signing in.")
+        let logButton = app.buttons["log.open"]
+        XCTAssertTrue(logButton.waitForExistence(timeout: 20), "Expected Today's Log button after signing in.")
         sleep(1) // let the auth → tabs crossfade finish so the tap lands
-        logTab.tap()
+        logButton.tap()
 
         // Element type differs by iOS version (TextField on 26, textView on 17/18): match by identifier only.
         let composer = app.descendants(matching: .any).matching(identifier: "log.composer").firstMatch
         if !composer.waitForExistence(timeout: 5) {
-            logTab.tap()
+            logButton.tap()
         }
         if !composer.waitForExistence(timeout: 10) {
             let dir = URL(fileURLWithPath: ProcessInfo.processInfo.environment["KK_SHOTS"] ?? NSTemporaryDirectory())
@@ -46,14 +46,8 @@ final class SmokeTests: XCTestCase {
         let entry = app.descendants(matching: .any).matching(entryPredicate).firstMatch
         XCTAssertTrue(entry.waitForExistence(timeout: 10), "Expected a new log entry to appear.")
 
-        dismissKeyboard(app)
-        let todayTab = app.tabBars.buttons["Today"]
-        if todayTab.isHittable {
-            todayTab.tap()
-        } else {
-            // Keyboard still up: use the in-app shortcut, which also drops the composer's focus.
-            app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Today so far'")).firstMatch.tap()
-        }
+        // The "Today so far" strip closes the Log sheet, even with the keyboard up.
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Today so far'")).firstMatch.tap()
 
         let fluidTotal = app.staticTexts["dashboard.total.fluid"]
         XCTAssertTrue(fluidTotal.waitForExistence(timeout: 10), "Expected today's fluid total to be visible.")
@@ -65,16 +59,6 @@ final class SmokeTests: XCTestCase {
         let attachment = XCTAttachment(screenshot: app.screenshot())
         attachment.lifetime = .keepAlways
         add(attachment)
-    }
-
-    /// The composer keeps focus after a send (by design), so the keyboard covers the tab bar. Drag the list to dismiss it.
-    private func dismissKeyboard(_ app: XCUIApplication) {
-        guard app.keyboards.count > 0 else { return }
-        // Interactive dismissal: drag the list content down into the keyboard.
-        let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.38))
-        let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.97))
-        start.press(forDuration: 0.15, thenDragTo: end)
-        _ = app.keyboards.firstMatch.waitForNonExistence(timeout: 3)
     }
 
     /// Taps a text field until it actually holds keyboard focus (SwiftUI can swallow a tap that lands mid-animation).
@@ -160,7 +144,7 @@ final class SmokeTests: XCTestCase {
         settle(1)
         shot("01b-today-scrolled")
 
-        app.tabBars.buttons["Log"].tap()
+        app.buttons["log.open"].tap()
         settle()
         shot("02-log")
         try? app.debugDescription.write(to: dir.appendingPathComponent("log-tree.txt"), atomically: true, encoding: .utf8)
@@ -175,6 +159,12 @@ final class SmokeTests: XCTestCase {
             app.swipeDown()
             settle(1)
         }
+        if app.buttons["log.close"].exists { app.buttons["log.close"].tap() }
+        settle(1)
+
+        app.tabBars.buttons["Insurance"].tap()
+        settle()
+        shot("02c-insurance")
 
         app.tabBars.buttons["Recipes"].tap()
         settle()

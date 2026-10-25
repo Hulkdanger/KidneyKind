@@ -73,14 +73,12 @@ struct AuthView: View {
 
     private var header: some View {
         VStack(spacing: 14) {
-            ZStack {
-                Circle()
-                    .fill(Theme.brandSoft)
-                    .frame(width: 88, height: 88)
-                Image(systemName: "drop.fill")
-                    .font(.system(size: 34))
-                    .foregroundStyle(Theme.brand)
+            HStack(alignment: .bottom, spacing: -6) {
+                Kidney(kind: .pink, height: 132, tilt: -8)
+                Kidney(kind: .red, height: 118, tilt: 6)
+                    .offset(y: 4)
             }
+            .padding(.bottom, 6)
             VStack(spacing: 6) {
                 Text("KidneyKind")
                     .font(Theme.display(36))

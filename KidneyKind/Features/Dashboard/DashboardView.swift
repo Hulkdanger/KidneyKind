@@ -4,6 +4,7 @@ import SwiftUI
 struct DashboardView: View {
     @Environment(AppState.self) private var state
     @State private var appeared = false
+    @State private var showLog = false
 
     private let ringNutrients: [Nutrient] = [.sodium, .potassium, .phosphorus, .caffeine]
 
@@ -35,22 +36,47 @@ struct DashboardView: View {
         .screenBackground()
         .refreshable { await state.refresh() }
         .toastOverlay()
+        .sheet(isPresented: $showLog) { LogView() }
         .onAppear { appeared = true }
     }
 
     // MARK: Header
 
     private var header: some View {
-        VStack(alignment: .leading, spacing: 3) {
-            Text(greeting)
-                .font(Theme.display(30))
-                .foregroundStyle(Theme.ink)
-            Text(Date.now.formatted(.dateTime.weekday(.wide).month(.wide).day()))
-                .font(Theme.display(17, weight: .regular))
-                .foregroundStyle(Theme.inkSoft)
+        HStack(alignment: .center, spacing: 12) {
+            VStack(alignment: .leading, spacing: 3) {
+                Text(greeting)
+                    .font(Theme.display(30))
+                    .foregroundStyle(Theme.ink)
+                    // Shares the row with the Log pill and kidney: shrink a long name rather than cut it.
+                    .lineLimit(3)
+                    .minimumScaleFactor(0.7)
+                Text(Date.now.formatted(.dateTime.weekday(.wide).month(.wide).day()))
+                    .font(Theme.display(17, weight: .regular))
+                    .foregroundStyle(Theme.inkSoft)
+            }
+            Spacer(minLength: 8)
+            logButton
+            Kidney(kind: .red, height: 68, tilt: 8)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.bottom, 2)
+    }
+
+    /// Top-right entry to the notepad.
+    private var logButton: some View {
+        Button { showLog = true } label: {
+            Label("Log", systemImage: "square.and.pencil")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Theme.brand)
+                .fixedSize()
+                .padding(.horizontal, 14)
+                .frame(minHeight: 44)
+                .background(Theme.card, in: Capsule())
+                .overlay(Capsule().strokeBorder(Theme.hairline, lineWidth: 1))
+        }
+        .buttonStyle(PressableButtonStyle())
+        .accessibilityIdentifier("log.open")
     }
 
     private var greeting: String {
@@ -72,7 +98,7 @@ struct DashboardView: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.85)
             Spacer(minLength: 6)
-            Button { state.selectedTab = .log } label: {
+            Button { showLog = true } label: {
                 Text("Log something")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Theme.brand)
@@ -108,7 +134,7 @@ struct DashboardView: View {
                     .font(Theme.display(20))
                     .foregroundStyle(Theme.ink)
                 Spacer()
-                Button { state.selectedTab = .log } label: {
+                Button { showLog = true } label: {
                     Text("See all")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(Theme.brand)
@@ -120,7 +146,7 @@ struct DashboardView: View {
 
             if recentEntries.isEmpty {
                 EmptyState(
-                    systemImage: "square.and.pencil",
+                    kidney: .pink,
                     title: "No entries yet",
                     message: "Anything you type in the Log lands here."
                 )
